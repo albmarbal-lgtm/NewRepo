@@ -1,0 +1,242 @@
+### Gastos Comunes API - Colección de pruebas HTTP
+### Usar con la extensión REST Client de VS Code o JetBrains HTTP Client
+
+@baseUrl = http://localhost:5000
+@contentType = application/json
+
+### ============================================================
+### CATEGORIAS
+### ============================================================
+
+### Listar todas las categorías
+GET {{baseUrl}}/api/categorias
+Accept: {{contentType}}
+
+###
+
+### Listar solo categorías activas
+GET {{baseUrl}}/api/categorias?soloActivas=true
+Accept: {{contentType}}
+
+###
+
+### Obtener categoría por id
+GET {{baseUrl}}/api/categorias/1
+Accept: {{contentType}}
+
+###
+
+### Crear categoría
+POST {{baseUrl}}/api/categorias
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Jardines",
+  "descripcion": "Mantenimiento de áreas verdes y jardines"
+}
+
+###
+
+### Modificar categoría
+PUT {{baseUrl}}/api/categorias/6
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Jardines y Áreas Verdes",
+  "descripcion": "Mantenimiento de jardines y áreas verdes del edificio",
+  "activa": true
+}
+
+###
+
+### Eliminar categoría (solo si no tiene gastos asociados)
+DELETE {{baseUrl}}/api/categorias/6
+
+### ============================================================
+### UNIDADES
+### ============================================================
+
+###
+
+### Listar todas las unidades
+GET {{baseUrl}}/api/unidades
+Accept: {{contentType}}
+
+###
+
+### Listar unidades activas
+GET {{baseUrl}}/api/unidades?soloActivas=true
+Accept: {{contentType}}
+
+###
+
+### Obtener unidad por id
+GET {{baseUrl}}/api/unidades/1
+Accept: {{contentType}}
+
+###
+
+### Crear unidad
+POST {{baseUrl}}/api/unidades
+Content-Type: {{contentType}}
+
+{
+  "numero": "101",
+  "piso": 1,
+  "propietarioNombre": "Juan Pérez García",
+  "propietarioEmail": "juan.perez@email.com",
+  "propietarioTelefono": "+56912345678"
+}
+
+###
+
+### Crear segunda unidad
+POST {{baseUrl}}/api/unidades
+Content-Type: {{contentType}}
+
+{
+  "numero": "102",
+  "piso": 1,
+  "propietarioNombre": "María González López",
+  "propietarioEmail": "maria.gonzalez@email.com",
+  "propietarioTelefono": "+56987654321"
+}
+
+###
+
+### Modificar unidad
+PUT {{baseUrl}}/api/unidades/1
+Content-Type: {{contentType}}
+
+{
+  "numero": "101",
+  "piso": 1,
+  "propietarioNombre": "Juan Pérez García",
+  "propietarioEmail": "j.perez.nuevo@email.com",
+  "propietarioTelefono": "+56912345678",
+  "activa": true
+}
+
+###
+
+### Ver gastos de una unidad
+GET {{baseUrl}}/api/unidades/1/gastos
+Accept: {{contentType}}
+
+###
+
+### Ver gastos pendientes de una unidad
+GET {{baseUrl}}/api/unidades/1/gastos?estado=0
+Accept: {{contentType}}
+
+###
+
+### Eliminar unidad (solo si no tiene gastos asociados)
+DELETE {{baseUrl}}/api/unidades/1
+
+### ============================================================
+### GASTOS COMUNES
+### ============================================================
+
+###
+
+### Listar todos los gastos
+GET {{baseUrl}}/api/gastos
+Accept: {{contentType}}
+
+###
+
+### Filtrar gastos pendientes
+GET {{baseUrl}}/api/gastos?estado=0
+Accept: {{contentType}}
+
+###
+
+### Filtrar gastos de una unidad específica
+GET {{baseUrl}}/api/gastos?unidadId=1
+Accept: {{contentType}}
+
+###
+
+### Filtrar gastos por categoría
+GET {{baseUrl}}/api/gastos?categoriaId=1
+Accept: {{contentType}}
+
+###
+
+### Filtrar gastos por rango de fechas
+GET {{baseUrl}}/api/gastos?desde=2024-01-01&hasta=2024-12-31
+Accept: {{contentType}}
+
+###
+
+### Obtener gasto por id
+GET {{baseUrl}}/api/gastos/1
+Accept: {{contentType}}
+
+###
+
+### Crear gasto (cargo a unidad específica)
+POST {{baseUrl}}/api/gastos
+Content-Type: {{contentType}}
+
+{
+  "descripcion": "Gastos comunes enero 2024 - Unidad 101",
+  "monto": 45000,
+  "fechaVencimiento": "2024-01-31T23:59:59Z",
+  "categoriaId": 5,
+  "unidadId": 1,
+  "notas": "Incluye proporción de gastos de mantención"
+}
+
+###
+
+### Crear gasto general (sin unidad)
+POST {{baseUrl}}/api/gastos
+Content-Type: {{contentType}}
+
+{
+  "descripcion": "Reparación ascensor - Enero 2024",
+  "monto": 250000,
+  "fechaVencimiento": "2024-02-15T23:59:59Z",
+  "categoriaId": 1,
+  "unidadId": null,
+  "notas": "Empresa: Ascensores del Sur, Factura #12345"
+}
+
+###
+
+### Modificar gasto
+PUT {{baseUrl}}/api/gastos/1
+Content-Type: {{contentType}}
+
+{
+  "descripcion": "Gastos comunes enero 2024 - Unidad 101 (corregido)",
+  "monto": 47500,
+  "fechaVencimiento": "2024-01-31T23:59:59Z",
+  "categoriaId": 5,
+  "unidadId": 1,
+  "estado": 0,
+  "fechaPago": null,
+  "notas": "Monto corregido según reliquidación"
+}
+
+###
+
+### Registrar pago de un gasto
+PATCH {{baseUrl}}/api/gastos/1/pagar
+Content-Type: {{contentType}}
+
+{
+  "fechaPago": "2024-01-25T10:30:00Z"
+}
+
+###
+
+### Anular un gasto
+PATCH {{baseUrl}}/api/gastos/1/anular
+
+###
+
+### Eliminar gasto (solo si no está pagado)
+DELETE {{baseUrl}}/api/gastos/1
