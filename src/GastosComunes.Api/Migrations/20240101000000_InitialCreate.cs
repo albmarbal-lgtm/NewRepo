@@ -20,7 +20,8 @@ public partial class InitialCreate : Migration
                     .Annotation("Sqlite:Autoincrement", true),
                 Nombre = table.Column<string>(type: "TEXT", maxLength: 100, nullable: false),
                 Descripcion = table.Column<string>(type: "TEXT", nullable: true),
-                Activa = table.Column<bool>(type: "INTEGER", nullable: false)
+                Activa = table.Column<bool>(type: "INTEGER", nullable: false),
+                Color = table.Column<string>(type: "TEXT", nullable: false, defaultValue: "#6B7280")
             },
             constraints: table =>
             {
@@ -96,14 +97,14 @@ public partial class InitialCreate : Migration
 
         migrationBuilder.InsertData(
             table: "Categorias",
-            columns: new[] { "Id", "Activa", "Descripcion", "Nombre" },
+            columns: new[] { "Id", "Activa", "Descripcion", "Nombre", "Color" },
             values: new object[,]
             {
-                { 1, true, "Gastos de mantenimiento general", "Mantención" },
-                { 2, true, "Servicios de aseo y limpieza", "Limpieza" },
-                { 3, true, "Servicios de seguridad y vigilancia", "Seguridad" },
-                { 4, true, "Agua, luz y gas de áreas comunes", "Servicios Básicos" },
-                { 5, true, "Gastos administrativos del edificio", "Administración" }
+                { 1, true, "Gastos de mantenimiento general",     "Mantención",        "#3B82F6" },
+                { 2, true, "Servicios de aseo y limpieza",        "Limpieza",          "#10B981" },
+                { 3, true, "Servicios de seguridad y vigilancia", "Seguridad",         "#F59E0B" },
+                { 4, true, "Agua, luz y gas de áreas comunes",    "Servicios Básicos", "#8B5CF6" },
+                { 5, true, "Gastos administrativos del edificio", "Administración",    "#EC4899" }
             });
     }
 

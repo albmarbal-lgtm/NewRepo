@@ -48,11 +48,11 @@ public class AppDbContext : DbContext
     private static void SeedData(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Categoria>().HasData(
-            new Categoria { Id = 1, Nombre = "Mantención", Descripcion = "Gastos de mantenimiento general" },
-            new Categoria { Id = 2, Nombre = "Limpieza", Descripcion = "Servicios de aseo y limpieza" },
-            new Categoria { Id = 3, Nombre = "Seguridad", Descripcion = "Servicios de seguridad y vigilancia" },
-            new Categoria { Id = 4, Nombre = "Servicios Básicos", Descripcion = "Agua, luz y gas de áreas comunes" },
-            new Categoria { Id = 5, Nombre = "Administración", Descripcion = "Gastos administrativos del edificio" }
+            new Categoria { Id = 1, Nombre = "Mantención",       Descripcion = "Gastos de mantenimiento general",        Color = "#3B82F6" },
+            new Categoria { Id = 2, Nombre = "Limpieza",         Descripcion = "Servicios de aseo y limpieza",           Color = "#10B981" },
+            new Categoria { Id = 3, Nombre = "Seguridad",        Descripcion = "Servicios de seguridad y vigilancia",    Color = "#F59E0B" },
+            new Categoria { Id = 4, Nombre = "Servicios Básicos",Descripcion = "Agua, luz y gas de áreas comunes",       Color = "#8B5CF6" },
+            new Categoria { Id = 5, Nombre = "Administración",   Descripcion = "Gastos administrativos del edificio",    Color = "#EC4899" }
         );
     }
 }

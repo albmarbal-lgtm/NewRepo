@@ -27,7 +27,7 @@ public class CategoriasController : ControllerBase
 
         var categorias = await query
             .OrderBy(c => c.Nombre)
-            .Select(c => new CategoriaDto(c.Id, c.Nombre, c.Descripcion, c.Activa))
+            .Select(c => new CategoriaDto(c.Id, c.Nombre, c.Descripcion, c.Activa, c.Color))
             .ToListAsync();
 
         return Ok(categorias);
@@ -44,7 +44,7 @@ public class CategoriasController : ControllerBase
         if (categoria is null)
             return NotFound(new { mensaje = $"Categoría con id {id} no encontrada." });
 
-        return Ok(new CategoriaDto(categoria.Id, categoria.Nombre, categoria.Descripcion, categoria.Activa));
+        return Ok(new CategoriaDto(categoria.Id, categoria.Nombre, categoria.Descripcion, categoria.Activa, categoria.Color));
     }
 
     // POST api/categorias
@@ -59,7 +59,8 @@ public class CategoriasController : ControllerBase
         var categoria = new Categoria
         {
             Nombre = dto.Nombre,
-            Descripcion = dto.Descripcion
+            Descripcion = dto.Descripcion,
+            Color = dto.Color
         };
 
         _db.Categorias.Add(categoria);
@@ -87,10 +88,11 @@ public class CategoriasController : ControllerBase
         categoria.Nombre = dto.Nombre;
         categoria.Descripcion = dto.Descripcion;
         categoria.Activa = dto.Activa;
+        categoria.Color = dto.Color;
 
         await _db.SaveChangesAsync();
 
-        return Ok(new CategoriaDto(categoria.Id, categoria.Nombre, categoria.Descripcion, categoria.Activa));
+        return Ok(new CategoriaDto(categoria.Id, categoria.Nombre, categoria.Descripcion, categoria.Activa, categoria.Color));
     }
 
     // DELETE api/categorias/5

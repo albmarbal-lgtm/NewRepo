@@ -21,16 +21,17 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
         {
             b.Property<int>("Id").ValueGeneratedOnAdd().HasColumnType("INTEGER");
             b.Property<bool>("Activa").HasColumnType("INTEGER");
+            b.Property<string>("Color").IsRequired().HasColumnType("TEXT");
             b.Property<string>("Descripcion").HasColumnType("TEXT");
             b.Property<string>("Nombre").IsRequired().HasMaxLength(100).HasColumnType("TEXT");
             b.HasKey("Id");
             b.ToTable("Categorias");
             b.HasData(
-                new { Id = 1, Activa = true, Descripcion = "Gastos de mantenimiento general", Nombre = "Mantención" },
-                new { Id = 2, Activa = true, Descripcion = "Servicios de aseo y limpieza", Nombre = "Limpieza" },
-                new { Id = 3, Activa = true, Descripcion = "Servicios de seguridad y vigilancia", Nombre = "Seguridad" },
-                new { Id = 4, Activa = true, Descripcion = "Agua, luz y gas de áreas comunes", Nombre = "Servicios Básicos" },
-                new { Id = 5, Activa = true, Descripcion = "Gastos administrativos del edificio", Nombre = "Administración" });
+                new { Id = 1, Activa = true, Color = "#3B82F6", Descripcion = "Gastos de mantenimiento general",     Nombre = "Mantención" },
+                new { Id = 2, Activa = true, Color = "#10B981", Descripcion = "Servicios de aseo y limpieza",        Nombre = "Limpieza" },
+                new { Id = 3, Activa = true, Color = "#F59E0B", Descripcion = "Servicios de seguridad y vigilancia", Nombre = "Seguridad" },
+                new { Id = 4, Activa = true, Color = "#8B5CF6", Descripcion = "Agua, luz y gas de áreas comunes",    Nombre = "Servicios Básicos" },
+                new { Id = 5, Activa = true, Color = "#EC4899", Descripcion = "Gastos administrativos del edificio", Nombre = "Administración" });
         });
 
         modelBuilder.Entity("GastosComunes.Api.Models.GastoComun", b =>
